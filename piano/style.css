@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0a0a12;
+  font-family: 'Share Tech Mono', monospace;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 60px,
+    rgba(255,255,255,0.015) 60px,
+    rgba(255,255,255,0.015) 61px
+  );
+  pointer-events: none;
+}
+
+/* HEADER */
+#header {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  z-index: 10;
+}
+
+#titulo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #fff;
+}
+
+#header-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#score-display { font-size: 12px; color: #aaa; }
+#score-display span { color: #fff; font-weight: bold; }
+
+.btn-modo {
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: #aaa;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'Share Tech Mono', monospace;
+  transition: all 0.2s;
+}
+.btn-modo.activo {
+  color: #fff;
+  border-color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.08);
+}
+
+#ws-status {
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+#ws-status.conectado    { color: #06d6a0; border-color: #06d6a0; }
+#ws-status.desconectado { color: #ff4d6d; border-color: #ff4d6d; }
+#ws-status.conectando   { color: #ffd166; border-color: #ffd166; }
+
+/* PANEL IP */
+#panel-ip {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 16px;
+  z-index: 10;
+}
+#panel-ip label { font-size: 11px; color: #555; }
+#panel-ip input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  color: #fff;
+  padding: 5px 10px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+}
+#panel-ip button {
+  padding: 5px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* AUTOPISTA */
+#autopista {
+  width: 100%;
+  max-width: 600px;
+  height: 380px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.carril {
+  position: absolute;
+  top: 0; bottom: 0;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+/* NOTAS CAYENDO */
+.nota-bola {
+  position: absolute;
+  border-radius: 6px;
+  opacity: 0.92;
+  animation: caer linear forwards;
+}
+@keyframes caer {
+  from { top: -40px; }
+  to   { top: 100%; }
+}
+
+/* ZONA DE GOLPE */
+#zona-golpe {
+  position: absolute;
+  bottom: 38px;
+  width: 100%;
+  max-width: 600px;
+  height: 70px;
+  background: rgba(255,255,255,0.03);
+  border-top: 2px solid rgba(255,255,255,0.12);
+  display: flex;
+  z-index: 5;
+}
+
+.tecla {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.06s;
+  user-select: none;
+}
+.tecla.presionando { background: rgba(255,255,255,0.13); }
+
+.etiqueta-tecla {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.etiqueta-tecla .kb { font-size: 9px; opacity: 0.4; }
+
+.brillo-tecla {
+  position: absolute;
+  bottom: 0; left: 10%; width: 80%; height: 4px;
+  border-radius: 2px 2px 0 0;
+  opacity: 0;
+  transition: opacity 0.08s;
+}
+.tecla.presionando .brillo-tecla { opacity: 1; }
+
+/* PARTÍCULAS */
+.particula {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: explotar 0.5s ease-out forwards;
+}
+@keyframes explotar {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+/* COMBO */
+#combo-display {
+  position: absolute;
+  top: 12px; right: 12px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 20;
+  text-align: right;
+}
+#combo-display.visible { opacity: 1; }
+#combo-num { font-size: 30px; font-weight: 900; line-height: 1; }
+
+/* TEXTOS FLOTANTES */
+.texto-hit {
+  position: absolute;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 30;
+  animation: subirDesaparecer 0.65s ease-out forwards;
+}
+@keyframes subirDesaparecer {
+  0%   { transform: translateY(0) scale(1.15); opacity: 1; }
+  100% { transform: translateY(-55px) scale(0.85); opacity: 0; }
+}
+
+/* BARRA INFERIOR */
+#barra-inferior {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  z-index: 10;
+}
+#info-modo { font-size: 11px; color: #555; }
+
+#btn-iniciar {
+  padding: 6px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+#btn-iniciar:hover { background: rgba(255,255,255,0.12); }
+#btn-iniciar:disabled { opacity: 0.4; cursor: not-allowed; }
